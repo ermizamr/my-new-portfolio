@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens – keep in sync with Figma (see docs/FIGMA.md).
+ * Update these when you copy colors/typography from Figma.
+ */
+:root {
+  /* Colors */
+  --color-primary: #0a0a0a;
+  --color-secondary: #525252;
+  --color-background: #fafafa;
+  --color-surface: #ffffff;
+  --color-text: #0a0a0a;
+  --color-text-muted: #737373;
+  --color-accent: #2563eb;
+
+  /* Typography (replace with Figma font names; add @import or next/font in layout.tsx if needed) */
+  --font-heading: ui-sans-serif, system-ui, sans-serif;
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --text-h1: 2.25rem;   /* 36px */
+  --text-h2: 1.5rem;    /* 24px */
+  --text-body: 1rem;     /* 16px */
+  --text-small: 0.875rem; /* 14px */
+
+  /* Spacing */
+  --section-padding-y: 4rem;   /* 64px */
+  --section-padding-x: 1.5rem; /* 24px */
+  --content-max-width: 72rem;  /* 1152px */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-surface: #171717;
+    --color-text: #fafafa;
+    --color-text-muted: #a3a3a3;
+  }
+}
+
+body {
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-body);
+}

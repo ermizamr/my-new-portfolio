@@ -1,0 +1,27 @@
+---
+description: Implement UI from Figma using project design tokens and component map
+alwaysApply: true
+---
+
+# Figma integration
+
+When the user refers to Figma, a design, or a section (Hero, About, Projects, Contact, Header, Footer):
+
+1. **Single source of truth:** Read `docs/FIGMA.md` for:
+   - Section → component mapping (which Figma frame maps to which file)
+   - Design tokens (colors, typography, spacing) in `src/app/globals.css` and `tailwind.config.ts`
+   - Where assets live (`public/`)
+
+2. **Implement to match Figma:**
+   - Use the existing design tokens (CSS variables and Tailwind theme); do not invent new colors or font sizes unless the user provides new values from Figma.
+   - Create or update components under `src/components/` to match the section map in `docs/FIGMA.md`.
+   - Use Tailwind classes that reference the theme (e.g. `text-primary`, `bg-surface`) so one token update applies everywhere.
+   - If the user provides a Figma link or screenshot, match layout, hierarchy, and spacing; ask only when something is ambiguous.
+
+3. **When the user adds tokens:** If they paste colors, fonts, or spacing from Figma (or from `docs/FIGMA.md`), update both:
+   - `src/app/globals.css` (CSS variables)
+   - `tailwind.config.ts` (theme.extend) so Tailwind classes stay in sync.
+
+4. **Assets:** Images/icons from Figma go in `public/` and are referenced as `/filename.ext` in components.
+
+5. **New sections:** If the user adds a new section in Figma, add the corresponding row to the Section → component table in `docs/FIGMA.md` and create the component under `src/components/`.
